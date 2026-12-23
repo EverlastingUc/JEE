@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mole Concept Studio — Three.js 3D Lab &amp; MCQs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand"><div class="logo">N<sub>A</sub></div><div>Mole Concept Studio</div></div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="lab">3D Lab</button>
+        <button class="tab-btn" data-tab="notes">Notes (25)</button>
+        <button class="tab-btn" data-tab="flash">Flashcards</button>
+        <button class="tab-btn" data-tab="quiz">MCQs</button>
+        <button class="tab-btn" data-tab="chk">Checklist</button>
+        <button class="tab-btn" data-tab="pdf">Formulas &amp; PDF</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="card">
+        <div class="eyebrow">Some Basic Concepts of Chemistry</div>
+        <h1>Mole Concept — 3D Animations, Notes, Checklist &amp; MCQs</h1>
+        <p>Interactive study hub powered by <strong>Three.js</strong> and built from <strong>Mole_Concept_Book.pdf</strong>.</p>
+        <div class="stats">
+          <div class="stat"><b id="sTopics">0/25</b><span>Topics</span></div>
+          <div class="stat"><b id="sQuiz">0/20</b><span>MCQs Correct</span></div>
+          <div class="stat"><b id="sPct">0%</b><span>Checklist</span></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" onclick="switchTab('quiz')">Start Quiz</button>
+          <button class="btn" onclick="switchTab('lab')">3D Lab</button>
+          <a class="btn" href="Mole_Concept_Book.pdf" target="_blank" rel="noopener">Open PDF</a>
+        </div>
+      </div>
+      <div class="card" style="padding:12px;">
+        <div class="canvas-box">
+          <div id="hero3d" class="mount small"></div>
+          <div class="hud"><span class="pill">Three.js Atomic Orbital</span><span class="pill">Drag to rotate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="tab-lab">
+      <div class="card">
+        <div class="eyebrow">Interactive Three.js WebGL Lab</div>
+        <h2>Understand Mole Concept in 3D</h2>
+        <div class="row">
+          <button class="btn primary" data-scene="mole">1. Mole Cluster</button>
+          <button class="btn" data-scene="limiting">2. Limiting Reagent</button>
+          <button class="btn" data-scene="conc">3. Molarity vs Molality</button>
+          <button class="btn" data-scene="emp">4. CH₂O vs C₆H₁₂O₆</button>
+        </div>
+        <div class="canvas-box" style="margin-top:12px;">
+          <div id="lab3d" class="mount"></div>
+          <div class="hud"><span class="pill" id="sTitle">Mole Cluster</span><span class="pill" id="sMetric">1 mol</span></div>
+        </div>
+        <div class="sliders" id="sControls"></div>
+        <p class="mini" id="sDesc" style="margin-top:10px;"></p>
+      </div>
+    </section>
+
+    <section id="tab-notes" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row" style="justify-content:space-between;margin:0;">
+          <div><h2>25 Study Notes</h2><p style="margin:0;">Definitions, examples, traps &amp; word meanings.</p></div>
+          <input type="search" id="noteSearch" placeholder="Search topic..." />
+        </div>
+      </div>
+      <div class="grid" id="notesGrid"></div>
+    </section>
+
+    <section id="tab-flash" hidden>
+      <div class="card" style="text-align:center;">
+        <h2>3D Flip Flashcards</h2>
+        <div class="flash-stage">
+          <div class="flash-card" id="fc" onclick="this.classList.toggle('flipped')">
+            <div class="face"><span class="tag" id="fcNum">1/25</span><h2 id="fcFront" style="margin-top:12px;"></h2><p class="mini">Tap to flip</p></div>
+            <div class="face back"><span class="tag good">Key Point</span><p id="fcDef" style="color:var(--text);margin-top:10px;"></p><p class="mini" id="fcTrap" style="color:#fde68a;"></p></div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn" onclick="moveFc(-1)">Prev</button>
+          <button class="btn primary" onclick="shuffleFc()">Shuffle</button>
+          <button class="btn" onclick="moveFc(1)">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quiz" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row" style="justify-content:space-between;margin:0;">
+          <h2>Graded MCQs (Easy → JEE Advanced → Bonus)</h2>
+          <div class="row" style="margin:0;"><span class="tag good" id="qBadge">Score: 0</span><button class="btn" onclick="resetQuiz()">Reset</button></div>
+        </div>
+        <div class="row" id="qFilters"></div>
+      </div>
+      <div id="qList"></div>
+    </section>
+
+    <section id="tab-chk" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin:0;"><h2>Revision Checklist</h2><button class="btn" onclick="resetChk()">Reset</button></div>
+        <div class="prog"><div class="bar" id="chkBar"></div></div>
+        <div class="mini" id="chkText"></div>
+        <div class="grid" id="chkList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-pdf" hidden>
+      <div class="card" style="margin-bottom:14px;">
+        <h2>Key Formulas &amp; Constants</h2>
+        <table>
+          <thead><tr><th>Topic</th><th>Formula</th><th>Trap</th></tr></thead>
+          <tbody>
+            <tr><td>Avogadro</td><td>N_A = 6.022 × 10²³</td><td>Name atoms/molecules/ions</td></tr>
+            <tr><td>Moles</td><td>n = m/M = V/V_m</td><td>22.4 L (1 atm) vs 22.7 L (1 bar)</td></tr>
+            <tr><td>Molarity</td><td>M = n / V(L)</td><td>Changes with temperature</td></tr>
+            <tr><td>Molality</td><td>m = n / kg solvent</td><td>Temp independent; solvent only</td></tr>
+            <tr><td>ppm / ppb</td><td>(m_solute/m_soln) × 10⁶ / 10⁹</td><td>1 ppm = 1000 ppb</td></tr>
+            <tr><td>POAC</td><td>atoms in = atoms out</td><td>No balancing needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Original PDF Book</h2>
+        <a class="btn primary" href="Mole_Concept_Book.pdf" target="_blank" rel="noopener">Open / Download PDF</a>
+        <iframe src="Mole_Concept_Book.pdf" style="width:100%;height:500px;margin-top:12px;border:1px solid var(--border);border-radius:12px;"></iframe>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
